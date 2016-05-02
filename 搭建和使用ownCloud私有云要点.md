@@ -3,4 +3,7 @@
 1. 
 
 #搭建和维护
-1. 由于云文件都是以原始文件形式存放在/var/www/owncloud/data/$USER目录下，因此管理非常容易。
+1. 关于云文件：云端文件都是以原始文件形式存放在/var/www/owncloud/data/$USER目录下，因此管理非常容易。
+1.关于Contacts、Calendar等基本应用，数据是存在MySQL里。ownCloud本身就有个OwnBackup插件可以进行备份，可以尝试使用（如果需要，自己写个定期dump MySQL数据的脚本也不难）。
+1.关于ownNote：支持富文本，可以作为代替Evernote的备选。但是没有搜索功能。差评。
+1.关于Bookmark：如果已经使用了Chrome+XMarks来同步书签，那么Bookmark这个插件可以无视。
