@@ -80,7 +80,7 @@
 ============
 
 1.  为了使用和维护方便，采用Ubuntu
-    Desktop。配好系统、装好软件后可以修改grub改为启动后进入文本模式，进一步省电（16.04里是用systemd来管理服务了，所以只改/etc/default/grub还不管用，可能还得改掉systemd的default模式。有需要再研究）。
+    Desktop。配好系统、装好软件后可以修改grub改为启动后进入文本模式，进一步省电（16.04里是用systemd来管理服务了，所以只改/etc/default/grub还不管用，可能还得[改掉systemd的default模式](<https://www.digitalocean.com/community/tutorials/systemd-essentials-working-with-services-units-and-the-journal>)。有需要再研究）。
 
 2.  为避免掉电导致的数据损坏问题，设置上电池低电时Hibernate或Power
     off。启用Hibernate的方法谷歌可见（Ubuntu官网也有说明）。
