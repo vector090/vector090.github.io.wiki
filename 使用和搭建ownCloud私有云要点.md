@@ -1,11 +1,92 @@
-#使用
-1. 搜索文件的时候，搜索词最好长于三个或四个字符，尤其是对于中文，否则的话搜索结果可能不符合期望。
-1. 照片/视频：照片是直接有Gallery插件、按目录来展示图片的。视频也直接支持浏览器内播放。关于音乐，也有个Music插件。不过一般人备份手机文件，主要还是照片和视频吧。实在有专门的音乐功能诉求时再考察这个Music插件不迟。
-1. Task：安卓上的安装略显麻烦，而且看着不太可靠。实在有需要再研究。现在用todo.txt并且用git和Folder Sync同步，已经足够好用了。
-1. ownNote：支持富文本，可以作为代替Evernote的备选。但是没有搜索功能。差评。
-1. Document: 在线编辑Office文档。按需安装。
-1. Bookmark：如果已经使用了Chrome+XMarks来同步书签，那么Bookmark这个插件可以无视。
+使用
+====
 
-#搭建和维护
-1. 云文件：云端文件都是以原始文件形式存放在/var/www/owncloud/data/$USER目录下，因此管理非常容易（比如手工备份/迁移，或者从别的网盘导出内容后直接灌到这下面）。
-1. Contacts、Calendar等基本应用，数据是存在MySQL里。ownCloud本身就有个OwnBackup插件可以进行备份，可以尝试使用（如果需要，自己写个定期dump MySQL数据的脚本也不难）。有了这两个东西，就可以既不依赖谷歌的同步服务，又不需要依赖第三方联系人/日历同步应用（例如蜡笔同步、中华万年历等）了，不过如果要处理重复联系人的时候，还是要靠蜡笔同步之类比较方便。
+1.  搜索文件的时候，搜索词最好长于三个或四个字符，尤其是对于中文，否则的话搜索结果可能不符合期望。
+
+2.  照片/视频：照片是直接有Gallery插件、按目录来展示图片的。视频也直接支持浏览器内播放。（关于音乐，也有个Music插件。不过一般人备份手机文件，主要还是照片和视频吧。实在有专门的音乐功能诉求时再考察这个Music插件不迟）。照片同步，可以用Folder
+    Sync设置，更方便的是用QuickPic本身支持的云设置。
+
+    1.  支持多个用户之间共享。所以各自拍的照片可以有选择的互相传阅了。
+
+3.  Contacts、Calendar：直接用Android自身的同步来设置。
+
+4.  Task：安卓上的安装略显麻烦，而且感觉不太可靠。实在有需要再研究。现在用todo.txt并且用git和Folder
+    Sync同步，已经足够好用了。
+
+5.  ownNote：支持富文本，可以作为代替Evernote的备选。但是没有搜索功能。差评。
+
+6.  Document: 在线编辑Office文档。按需安装。
+
+7.  Bookmark：如果已经使用了Chrome+XMarks来同步书签，那么Bookmark这个插件可以无视。
+
+8.  总体使用方式建议：
+
+    1.  手机备份照片：用QuickPic，里面设置的ownCloud地址填局域网地址，这样即使在手机使用共享WIFI热点时也不至于会消耗流量去做同步。
+
+    2.  手机备份任意文件夹：用Folder Sync，设置思路同上。
+
+    3.  远程Web访问：选个DDNS服务（例如f3322.net或者花生壳等），这样在需要访问云空间的时候，在浏览器上用域名就能访问到。
+
+    4.  远程用客户端软件访问：同上，因为不担心流量的问题，所以用域名即可。
+
+ 
+
+安装搭建
+========
+
+1.  依赖环境：基本上就按照
+    [这里](<https://doc.owncloud.org/server/9.0/admin_manual/installation/source_installation.html#example-installation-on-ubuntu-14-04-lts-server>)
+    写的来，安装apache2，mariadb，一堆php组件。
+
+    1.  [配置apache](<https://doc.owncloud.org/server/9.0/admin_manual/installation/source_installation.html#apache-web-server-configuratio>)；
+
+    2.  建议[启用SSL](<https://doc.owncloud.org/server/9.0/admin_manual/installation/source_installation.html#enabling-ssl>)，因为需要远程访问时要保护数据安全。
+
+2.  ownCloud本身：下载最新的包，解压为 /var/www/owncloud ，然后设置该有的权限。
+
+3.  打开 http://localhost/owncloud，就可以
+    [配置数据库](<https://doc.owncloud.org/server/9.0/admin_manual/installation/installation_wizard.html#data-directory-location>)
+    和初始用户密码了。（在mariadb下创建用户，需要用Linux下的root用户无密码登入，然后
+    [创建owncloud数据库用户](<https://doc.owncloud.org/server/9.0/admin_manual/configuration_database/linux_database_configuration.html#configuring-a-mysql-or-mariadb-database>)
+    ）
+
+4.  这样下来就可以使用了。
+
+5.  （可选项）为提高性能，配个缓存吧，Redis比较流行，按[这样](<https://doc.owncloud.org/server/9.0/admin_manual/configuration_server/caching_configuration.html#id4>)配。（注意如果走unix
+    socket的话，redis.conf里设置的权限得正确，懒的话直接777）
+
+ 
+
+（吐槽：官方文档写的太离散，就不能一个地方走完，非得跳来跳去晕掉。）
+
+ 
+
+维护
+====
+
+1.  云文件：云端文件都是以原始文件形式存放在/var/www/owncloud/data/\$USER目录下，因此管理非常容易（比如手工备份/迁移，或者从别的网盘导出内容后直接灌到这下面）。
+
+2.  Contacts、Calendar等基本应用，数据是存在MySQL里。ownCloud本身就有个OwnBackup插件可以进行备份，可以尝试使用（如果需要，自己写个定期dump
+    MySQL数据的脚本也不难）。有了这两个东西，就可以既不依赖谷歌的同步服务，又不需要依赖第三方联系人/日历同步应用（例如蜡笔同步、中华万年历等）了，不过如果要处理重复联系人的时候，还是要靠蜡笔同步之类比较方便。
+    ——在用虚拟机试验ownCloud的时候，一次非法关机，就把MySQL的Innodb给搞挂了，太不放心。
+
+ 
+
+ 
+
+操作系统方面
+============
+
+1.  为了使用和维护方便，采用Ubuntu
+    Desktop。配好系统、装好软件后可以修改grub改为启动后进入文本模式，进一步省电。
+
+2.  为避免掉电导致的数据损坏问题，设置电池低电时Hibernate或Power
+    off。启用Hibernate的方法谷歌可见（Ubuntu官网即有说明）。
+
+3.  闲时如何让硬盘休眠，减少功耗、节约电能：
+
+    1.  减少不必要的定时任务 （本身就不多）
+
+    2.  [据说频繁启动关闭休眠会造成硬盘损坏](<http://forum.ubuntu.org.cn/viewtopic.php?t=84829>)，怕了，算了不搞这个优化也罢。
+
+ 
