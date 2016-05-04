@@ -7,23 +7,26 @@
     Sync设置了Sync
     deletion），被删除的文件都可以在回收站找到。如果对误删除很在意的话，还可以设置回收站永远不自动清空。
 
-3.  照片/视频：照片是直接有Gallery插件、按目录来展示图片的。视频也直接支持浏览器内播放。（要播放音乐的话，也有个Music插件，亲测可用）。照片同步，可以用Folder
-    Sync设置，不过更方便的是用QuickPic本身支持的云设置。
+3.  文件支持版本号！意味着不用担心文件被误修改或者误删除了。
+
+4.  照片/视频：照片是直接有Gallery插件、按目录来展示图片的。视频也直接支持浏览器内播放。（要播放音乐的话，也有个Music插件，亲测可用）。照片同步，可以用Folder
+    Sync设置，不过更方便的是用QuickPic本身支持的云设置。总而言之是比ownCloud自己的Android
+    App强：那个货，几乎每次上传文件都卡顿。
 
     1.  支持多个用户之间共享。所以各自拍的照片可以有选择的互相传阅了。
 
-4.  Contacts、Calendar：直接用Android自身的同步来设置。
+5.  Contacts、Calendar：直接用Android自身的同步来设置。（刷别的ROM比如某米的被阉割掉了这个功能，就悲催了）
 
-5.  Task：安卓上的App安装略显麻烦，而且感觉不太可靠，实在有需要再研究。现在用todo.txt并且用git和Folder
+6.  Task：安卓上的App安装略显麻烦，而且感觉不太可靠，实在有需要再研究。现在用todo.txt并且用git和Folder
     Sync同步，已经足够好用了。
 
-6.  ownNote：支持富文本，可以作为代替Evernote的备选。但是没有搜索功能。差评。
+7.  ownNote：支持富文本，可以作为代替Evernote的备选。但是没有搜索功能。差评。
 
-7.  Document: 在线编辑Office文档。按需安装。
+8.  Document: 在线编辑Office文档。按需安装。
 
-8.  Bookmark：如果已经使用了Chrome+XMarks来同步书签，那么Bookmark这个插件可以无视。
+9.  Bookmark：如果已经使用了Chrome+XMarks来同步书签，那么Bookmark这个插件可以无视。
 
-9.  总体使用方式建议：
+10. 总体使用方式建议：
 
     1.  手机备份照片：用QuickPic时，里面设置的ownCloud地址填局域网地址，这样即使在手机使用共享WIFI热点时也不至于会消耗流量去做同步，仅在局域网的情况下才做同步。
 
