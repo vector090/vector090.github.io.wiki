@@ -3,25 +3,27 @@
 
 1.  搜索文件的时候，搜索词最好长于三个或四个字符，尤其是对于中文，否则的话搜索结果可能不符合期望。
 
-1.  ownCloud自带回收站功能，这意味着无论是从Web端删除文件还是通过客户端删除文件（例如Folder Sync设置了Sync deletion），被删除的文件都可以在回收站找到。如果对误删除很在意的话，还可以设置回收站永远不自动清空。
+2.  ownCloud自带回收站功能，这意味着无论是从Web端删除文件还是通过客户端删除文件（例如Folder
+    Sync设置了Sync
+    deletion），被删除的文件都可以在回收站找到。如果对误删除很在意的话，还可以设置回收站永远不自动清空。
 
-2.  照片/视频：照片是直接有Gallery插件、按目录来展示图片的。视频也直接支持浏览器内播放。（要播放音乐的话，也有个Music插件，亲测可用）。照片同步，可以用Folder
+3.  照片/视频：照片是直接有Gallery插件、按目录来展示图片的。视频也直接支持浏览器内播放。（要播放音乐的话，也有个Music插件，亲测可用）。照片同步，可以用Folder
     Sync设置，不过更方便的是用QuickPic本身支持的云设置。
 
     1.  支持多个用户之间共享。所以各自拍的照片可以有选择的互相传阅了。
 
-3.  Contacts、Calendar：直接用Android自身的同步来设置。
+4.  Contacts、Calendar：直接用Android自身的同步来设置。
 
-4.  Task：安卓上的App安装略显麻烦，而且感觉不太可靠，实在有需要再研究。现在用todo.txt并且用git和Folder
+5.  Task：安卓上的App安装略显麻烦，而且感觉不太可靠，实在有需要再研究。现在用todo.txt并且用git和Folder
     Sync同步，已经足够好用了。
 
-5.  ownNote：支持富文本，可以作为代替Evernote的备选。但是没有搜索功能。差评。
+6.  ownNote：支持富文本，可以作为代替Evernote的备选。但是没有搜索功能。差评。
 
-6.  Document: 在线编辑Office文档。按需安装。
+7.  Document: 在线编辑Office文档。按需安装。
 
-7.  Bookmark：如果已经使用了Chrome+XMarks来同步书签，那么Bookmark这个插件可以无视。
+8.  Bookmark：如果已经使用了Chrome+XMarks来同步书签，那么Bookmark这个插件可以无视。
 
-8.  总体使用方式建议：
+9.  总体使用方式建议：
 
     1.  手机备份照片：用QuickPic时，里面设置的ownCloud地址填局域网地址，这样即使在手机使用共享WIFI热点时也不至于会消耗流量去做同步，仅在局域网的情况下才做同步。
 
@@ -58,6 +60,12 @@
     socket的话，redis.conf里写的权限得设置正确，懒的话直接777）
 
 6.  为了有些自动任务能执行，最好用crontab来[设置可靠的cron](<https://doc.owncloud.org/server/9.0/admin_manual/configuration_server/background_jobs_configuration.html#cron>)。
+
+7.  性能优化的tip，参见
+    [这里](<https://doc.owncloud.org/server/9.0/go.php?to=admin-performance>)。
+
+8.  安全方面的tip，参加
+    [这里](<https://doc.owncloud.org/server/9.0/go.php?to=admin-security>)。
 
  
 
