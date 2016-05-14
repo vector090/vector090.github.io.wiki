@@ -18,11 +18,11 @@
 6.  Task：安卓上的App安装略显麻烦，而且感觉不太可靠，实在有需要再研究。现在用todo.txt并且用git和Folder
     Sync同步，已经足够好用了。
 
-7.  文本notes（尽量取代Evernote，一是保证随处能访问、避免万一被墙，二是Evernote实在太笨重太慢）:
+7.  文本notes（尽量取代Evernote，一是保证随处能访问、避免万一被墙或换机器，二是要能访问所有内容，随身时安卓客户端不能保证同步下来所有内容，三是Evernote实在太笨重太慢）:
 
-    1. ownNote：支持富文本，本可以作为代替Evernote的备选，但是没有搜索功能。差评。
+    1. ownNote：支持富文本，本可以作为代替Evernote的备选，但是没有搜索功能，且存储位置等设置有问题，完成度尚有欠缺。
     
-    1. 自管理.md文件：缺乏文件内容搜索功能，作为笔记本不太现实。
+    1. 完全自管理.md文件：缺少文件内容搜索功能，作为笔记本不太现实。
 
     1. Notes
     
@@ -32,29 +32,46 @@
         
         1. 基于文件，同步和做版本控制方便。
         
-        1. 基于文本文件的内容搜索，速度不会太差。grep比Evernote搜起来满硬盘狂转总要高效快速得多。
+        1. 基于文本文件的内容搜索，速度不会太差。grep比Evernote搜起来时满硬盘狂转总要高效得多。
 
-        1. Markdown editor插件：键盘响应速度慢，经常打字顺序完全乱掉，废弃。
+        搭建思路：
 
-        1. 结合本地Markdown编辑器使用
-
-            1. Windows上有Texts，所见即所得（WYSIWYG），非常好用。结合Windows版的ownCloud客户端就行了。（注意：这货会武断地把格式全部重排，特别是会把空格分割的单词自动换行。处女座请绕行）
-
-            1. Linux上暂时没有找到特别好用的所见即所得编辑器，评估了如下几款：
+        1. 管理软件
+        
+        	1. Linux上有[QOwnNotes](www.qownnotes.org)，本身就有markdown编辑和搜索功能。不过不支持简单地用作纯编辑器来编辑任意位置的md文件，所以有时还是需要用到纯markdown编辑器。
             
-                1. [Remarkable](https://remarkableapp.github.io/linux/download.html) 用python写的，安装包很小，装上以后在Ubuntu 16.04上直接启动不起来。可能还没适配。
+            1. Android上有MyOwnNotes和ownCloud Notes两款客户端，在F-Droid均可搜索到。但是对服务器的证书都有要求，自签名证书有点麻烦，还不一定能配好。正在研究startssl.com签发的正式证书（免费）。申请好证书以后，应用到apache里的方法参见[这里](https://startssl.com/Support?v=21)。实测owncloud Notes比MyOwnNotes好得多。
+
+        1. 纯编辑器
+
+            1. Markdown editor插件：键盘响应速度慢，经常打字顺序完全乱掉，废弃。
+    
+            1. 鉴于以上性能问题，需结合本地Markdown编辑器使用
+    
+                1. Windows上有Texts，所见即所得（WYSIWYG），非常好用。结合Windows版的ownCloud客户端就行了。（注意：这货会武断地把格式全部重排，有时会把空格分割的单词自动换行。处女座请绕行）
+    
+                1. Linux上暂时没有找到特别好用的所见即所得编辑器，评估了如下几款：
                 
-                1. Zim 直接apt可安装，倒是所见即所得，也是号称“基于wiki技术”，格式什么的也比较好用，问题是它存下来的文件如果要能正确展现格式，就只能靠它自己，一旦传到github上全“露馅”了。这种私有格式的工具，不用也罢，省得以后迁移麻烦。
-                
-                1. [Uberwriter](uberwriter.wolfvollprecht.de) 安装包倒是小，但是依赖要下载300多M，太不方便，不利于在任何一台手头的机器上安装。直接pass掉。
-                
-                1. [Typora](<http://www.typora.io/>) 目前只有Win和Mac版。
-                
-                1. [MdCharm](http://www.mdcharm.com/) 只release的64位的版本，还没试用。
-                                
-                1. ReText 通过apt直接能安装，也是典型的左右结构：左边自己写代码，右边预览，但好在还算中规中矩。不过连个搜索也没有，也太缺了吧。
-                
-                1. [Haroopad](http://pad.haroopress.com/user.html) 用Node写的，以前试用过Windows版，感觉一般，不过现在Linux版用起来，跟ReText相比还是好用：支持搜索，还能支持VI键位（不过VI方式的搜索速度比较慢）。有多种主题，如果偏好暗色系可以选Editor theme=night（选项太多，没时间试那么多，只能先选这个看着合适的），Viewer theme=clearness-dark。缺点是不能从命令行启动多个实例，只能启动时就指定多个文件名，或者启动以后用文件菜单打开文件（好在有Recent菜单）。
+                    1. [Remarkable](https://remarkableapp.github.io/linux/download.html) 用python写的，安装包很小，装上以后在Ubuntu 16.04上直接启动不起来。可能还没适配。
+                    
+                    1. Zim 直接apt可安装，倒是所见即所得，也是号称“基于wiki技术”，格式什么的也比较好用，问题是它存下来的文件如果要能正确展现格式，就只能靠它自己，一旦传到github上全“露馅”了。这种私有格式的工具，不用也罢，省得以后迁移麻烦。
+                    
+                    1. [Uberwriter](uberwriter.wolfvollprecht.de) 安装包倒是小，但是依赖要下载300多M，太不方便，不利于在任何一台手头的机器上安装。直接pass掉。
+                    
+                    1. [Typora](<http://www.typora.io/>) 目前只有Win和Mac版。
+                    
+                    1. [MdCharm](http://www.mdcharm.com/) 只release的64位的版本，还没试用。
+                                    
+                    1. ReText 通过apt直接能安装，也是典型的左右结构：左边自己写代码，右边预览，但好在还算中规中矩。不过连个搜索也没有，也太缺了吧。
+                    
+                    1. [Haroopad](http://pad.haroopress.com/user.html) 用Node写的，以前试用过Windows版，感觉一般，不过现在Linux版用起来，跟ReText相比还是好用。
+                    	- 优点
+                    		- 支持搜索
+                            - 支持VI键位（不过VI方式的搜索速度比较慢）
+                            - 有多种主题，如果偏好暗色系可以选Editor theme=night（选项太多，没时间试那么多，只能先选这个看着合适的），Viewer theme=clearness-dark
+                            - 有markdown语法参照
+                        - 缺点
+                        	- 不能从命令行启动多个实例，只能启动时就指定多个文件名，或者启动以后用文件菜单打开文件（好在有Recent菜单）。
 
 8.  Document: 在线编辑Office文档。按需安装。
 
