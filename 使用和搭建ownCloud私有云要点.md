@@ -38,7 +38,7 @@
 
         1. 管理软件
         
-        	1. Linux上有[QOwnNotes](www.qownnotes.org)，本身就有markdown编辑和搜索功能。不过不支持简单地用作纯编辑器来编辑任意位置的md文件，所以有时还是需要用到纯markdown编辑器。
+        	1. Linux上有[QOwnNotes](www.qownnotes.org)，本身就有markdown编辑和搜索功能。不过不支持简单地用作纯编辑器来编辑任意位置的md文件，所以有时还是需要用到纯markdown编辑器。另外，这个应用要求服务器上安装QOwnNotes API插件。
             
             1. Android上有MyOwnNotes和ownCloud Notes两款客户端，在F-Droid均可搜索到。但是对服务器的证书都有要求，自签名证书有点麻烦，还不一定能配好。正在研究startssl.com签发的正式证书（免费）。申请好证书以后，应用到apache里的方法参见[这里](https://startssl.com/Support?v=21)。实测owncloud Notes比MyOwnNotes好得多。
 
