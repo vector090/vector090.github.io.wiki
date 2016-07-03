@@ -134,7 +134,7 @@
 
 1. owncloud web app。装好以后就移动到稳定分区（即：重装系统时不会受影响的分区），然后link回/var/www/下。
 1. 数据库。如果直接用mariadb默认的数据文件路径，那重装系统时数据就没了，因此需要修改 /etc/mysql/mariadb.conf.d/50-server.cnf 里面datadir也指向稳定分区，原数据目录里的内容也移动过来。
-1. 如果悲催确实需要重新装数据库，那么注意：使用原先的
+1. 如果悲催确实需要重新装数据库，那么注意：使用原先的owncloud web app时，直接浏览器访问是会报错的，因为所依赖的表都不存在，因此需要暂时先把owncloud/config/config.php先改名备份，然后重新从浏览器上走一遍设置流程，然后再手动把备份config.php里需要的内容加回到现在的config.php里。
 
 维护
 ====
