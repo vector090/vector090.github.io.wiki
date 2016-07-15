@@ -40,7 +40,7 @@
         
         	1. Linux上有[QOwnNotes](www.qownnotes.org)，本身就有markdown编辑和搜索功能。不过不支持简单地用作纯编辑器来编辑任意位置的md文件，所以有时还是需要用到纯markdown编辑器。另外，这个应用要求服务器上安装QOwnNotes API插件。
             
-            1. Android上有MyOwnNotes和ownCloud Notes两款客户端，在F-Droid均可搜索到。但是对服务器的证书都有要求，自签名证书有点麻烦，还不一定能配好。正在研究startssl.com签发的正式证书（免费）。申请好证书以后，应用到apache里的方法参见[这里](https://startssl.com/Support?v=21)。实测owncloud Notes比MyOwnNotes好得多。
+            1. Android上有MyOwnNotes和ownCloud Notes两款客户端，在F-Droid均可下载到。但是对服务器的证书都有要求（前者强行要求正式证书，后者现在可以接受http），自签名证书有点麻烦，还不一定能配好。可以从startssl.com签个证书（免费）。申请好证书以后，应用到apache里的方法参见[这里](https://startssl.com/Support?v=21)。**实测owncloud Notes比MyOwnNotes好得多**。
 
         1. 纯编辑器
 
@@ -72,6 +72,7 @@
                             - 有markdown语法参照
                         - 缺点
                         	- 不能从命令行启动多个实例，只能启动时就指定多个文件名，或者启动以后用文件菜单打开文件（好在有Recent菜单）。
+                    1. 习惯了的话，还是 **vim** 更快速更有效。实际上时间久了，对所见即所得也没那么高的要求了，只要不涉及编辑表格。
 
 8.  Document: 在线编辑Office文档。按需安装。
 
