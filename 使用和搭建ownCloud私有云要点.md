@@ -38,7 +38,7 @@
 
         1. 管理软件
         
-        	1. Linux上有[QOwnNotes](www.qownnotes.org)，本身支持markdown编辑和搜索。不过不支持简单地用作纯编辑器、来编辑任意位置的md文件，所以有时还是希望用到纯markdown编辑器。另外，这个应用要求服务器上安装QOwnNotes API插件。
+        	1. Linux上有[QOwnNotes](http://www.qownnotes.org)，本身支持markdown编辑和搜索。不过不支持简单地用作纯编辑器、来编辑任意位置的md文件，所以有时还是希望用到纯markdown编辑器。另外，这个应用要求服务器上安装QOwnNotes API插件。
             
             1. Android上有MyOwnNotes和ownCloud Notes两款客户端，在F-Droid均可下载到。但是对服务器的证书有要求（前者强行要求正式证书，后者已经可以接受http了），自签名证书有点麻烦，还不一定能配好。可以从startssl.com签个证书（免费）。申请好证书以后，应用到apache里的方法参见[这里](https://startssl.com/Support?v=21)。**实测owncloud Notes比MyOwnNotes好得多，搜索也很快速**。
 
@@ -58,7 +58,7 @@
                     
                     1. Zim 直接apt可安装，倒是所见即所得，也是号称“基于wiki技术”，格式什么的也比较好用，问题是它存下来的文件如果要能正确展现格式，就只能靠它自己，一旦传到github上全“露馅”了。这种私有格式的工具，不用也罢，省得以后迁移麻烦。
                     
-                    1. [Uberwriter](uberwriter.wolfvollprecht.de) 安装包倒是小，但是依赖要下载300多M，太不方便，不利于在任何一台手头的机器上安装。直接pass掉。
+                    1. [Uberwriter](http://uberwriter.wolfvollprecht.de) 安装包倒是小，但是依赖要下载300多M，太不方便，不利于在任何一台手头的机器上安装。直接pass掉。
                     
                     1. [Typora](<http://www.typora.io/>) 目前只有Win和Mac版。
                     
